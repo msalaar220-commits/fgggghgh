@@ -1,0 +1,1263 @@
+# **PHARMLY – Final Marketplace Architecture**
+
+
+
+Architecture finalized
+
+Multi-pharmacy marketplace
+
+
+
+Pharmly ab ek normal pharmacy app nahi hoga. Yeh ek **multi-pharmacy medicine marketplace** hoga, jahan multiple pharmacies apni medicines list karengi, customers order karenge aur aapki central delivery team medicines deliver karegi.
+
+[Pharmacy App Design :: Behance](https://images.openai.com/static-rsc-4/aRngN4mZuBs-6oUGie7724h3xfVWIxz_f1wUn6OjCG8XEPg_4k2PbY1p7d0Rfx_eiHZlBdyjn4ubUpEAvvy4Z3WfavNXTH_Lqr0R077IMblrCcyIE13VC8_8hsGIKc3efCCJNGcQudUde-j7rAqEnCrRA7v3NchXTg8jRbLmano?purpose=inline)
+
+[Medicine Inventory Management Dashboard :: Behance](https://images.openai.com/static-rsc-4/RPxd6tS_TWWK08eVoNsu6FR9SPRayDmHoPAMB3Oei_trRFjg_Sn16r6zylaGnUw6hDy2bKlnAd8WiZwJ2VKOke2_4U5T6df6yv8d9rDM9WV7MHf1sTeSuB_GLwTL0iImLOUVtBnbP0tomrDbtE7n9oDY58WVrSRJje7AR1J_Stc?purpose=inline)
+
+[Delivery Rider App designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/U1CULErTpnX8yfuMlKwrm0pftMo__Z8tOTHKguh1zwEpP9tclz_fH5n0lmKM7bTlX-xDNCy8odXL8cEpOudbrQxOWi29uP5HEC5CKVzE1oi2PBG3X4F-o3n0jPT-Pyja6dASdUzKJf9vc2PfLAnMvrJga42_xNrzINMnmzeDrEw?purpose=inline)
+
+[All-in-One Pharmacy Marketplace Software Solution](https://images.openai.com/static-rsc-4/k4cdzEWS9O8o1peuiekEgYGOohIxFGmT4c3y1SLbzGKOTr1HpFfH63dxUTfeCx9GBP2oKSuAJqKheXshHf54j3QSfymBbUFhfKkPKyp7RH0uWI_M04UdO90USGvf5MQf-6kKgkrrAu70A7meVJ3LHyLUd6JiKbjibHi64FUfuPU?purpose=inline)
+
+17
+
+## **1. How Pharmly will work**
+
+## **PHARMLY**
+
+CUSTOMER → PHARMACY → CENTRAL DELIVERY
+
+**Customer**
+
+Searches, uploads prescription and places order
+
+**Pharmly Marketplace**
+
+Shows available medicines from multiple pharmacies
+
+**Pharmacy A**
+
+Accepts order
+
+**Pharmacy B**
+
+Accepts order
+
+**Pharmly Central Delivery**
+
+Collects medicine from pharmacies and delivers to customer
+
+**Customer receives order**
+
+### **Important business decision**
+
+If a customer orders from three pharmacies, the system creates:
+
+- One main customer order.
+- Three separate pharmacy orders.
+- One central delivery job, with multiple pharmacy pickup stops and one customer drop-off.
+
+This keeps pharmacy inventory, billing and order acceptance separate while giving customers one checkout experience.
+
+**Recommended launch model:** Start with one delivery zone in Gujranwala, onboard 3–5 licensed pharmacies and use Cash on Delivery initially.
+
+# **2. Complete technology architecture**
+
+| Component              | Technology               |
+| ---------------------- | ------------------------ |
+| Android + iOS + Web    | FlutterFlow              |
+| Database               | Supabase PostgreSQL      |
+| Login / authentication | Supabase Auth            |
+| Prescription storage   | Private Supabase Storage |
+| Backend operations     | Supabase Edge Functions  |
+| Notifications          | Firebase Cloud Messaging |
+| Maps and delivery      | Google Maps Platform     |
+| Initial payment        | Cash on Delivery         |
+| Admin dashboard        | FlutterFlow Web          |
+
+Useful official documentation:
+
+- [FlutterFlow + Supabase integration](https://docs.flutterflow.io/ffx/supabase?utm_source=chatgpt.com)
+- [Supabase security and RLS](https://supabase.com/docs/guides/database/postgres/row-level-security?campaign=authjs\&medium=referral\&utm_source=chatgpt.com)
+- [Supabase application architecture](https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build?utm_source=chatgpt.com)
+- [FlutterFlow web publishing](https://docs.flutterflow.io/deployment/web-publishing?utm_source=chatgpt.com)
+
+# **3. Database architecture – exact structure**
+
+The most important part of Pharmly is its database. We should not create a separate app or database for every pharmacy.
+
+Instead, use one database with pharmacy-specific records and access permissions.
+
+## **Database relationship diagram**
+
+\#chatgpt-mermaid-\_r_g7\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_g7\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_g7\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_g7\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_g7\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_g7\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_g7\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_g7\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_g7\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_g7\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_g7\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_g7\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_g7\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_g7\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_g7\_ p{margin:0;}#chatgpt-mermaid-\_r_g7\_ .entityBox{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_g7\_ .relationshipLabelBox{fill:rgb(243, 243, 243);opacity:0.7;background-color:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_g7\_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-\_r_g7\_ .labelBkg{background-color:rgba(243, 243, 243, 0.5);}#chatgpt-mermaid-\_r_g7\_ .edgeLabel{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_g7\_ .edgeLabel .label rect{fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_g7\_ .edgeLabel .label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_g7\_ .edgeLabel .label{fill:rgb(83, 154, 248);font-size:14px;}#chatgpt-mermaid-\_r_g7\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_g7\_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-\_r_g7\_ .node rect,#chatgpt-mermaid-\_r_g7\_ .node circle,#chatgpt-mermaid-\_r_g7\_ .node ellipse,#chatgpt-mermaid-\_r_g7\_ .node polygon{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_g7\_ .relationshipLine{stroke:rgb(143, 143, 143);stroke-width:1px;fill:none;}#chatgpt-mermaid-\_r_g7\_ .marker{fill:none!important;stroke:rgb(143, 143, 143)!important;stroke-width:1;}#chatgpt-mermaid-\_r_g7\_ [data-look=neo].labelBkg{background-color:rgba(243, 243, 243, 0.5);}#chatgpt-mermaid-\_r_g7\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_g7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_g7\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_g7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_g7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_g7\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_g7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_g7\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}PROFILESUSER_ROLESADDRESSESPHARMACY_MEMBERSHIPSPHARMACIESCATEGORIESPRODUCTSPHARMACY_PRODUCTSPRESCRIPTIONSPRESCRIPTION_ITEMSORDERSPHARMACY_ORDERSORDER_ITEMSDELIVERIESDELIVERY_STOPSNOTIFICATIONShasownsjoinshascontainslistsoffered_asuploadscontainsplacessplits_intoreceivescontainsorderedassignedincludespicked_up_fromreceives
+
+## **A. Core database tables**
+
+These are the tables I recommend creating in Supabase.
+
+| Table                  | Purpose                                   |
+| ---------------------- | ----------------------------------------- |
+| `profiles`             | Customer and staff profiles               |
+| `user_roles`           | Platform-level roles                      |
+| `pharmacies`           | Registered pharmacy businesses            |
+| `pharmacy_memberships` | Owners and staff belonging to pharmacies  |
+| `categories`           | Medicine categories                       |
+| `products`             | Common medicine catalogue                 |
+| `pharmacy_products`    | Each pharmacy's price and stock           |
+| `addresses`            | Customer delivery addresses               |
+| `prescriptions`        | Uploaded prescriptions                    |
+| `prescription_items`   | Pharmacist-verified medicine instructions |
+| `orders`               | Main customer order                       |
+| `pharmacy_orders`      | Individual pharmacy order                 |
+| `order_items`          | Medicine details and quantities           |
+| `deliveries`           | Central delivery job                      |
+| `delivery_stops`       | Pharmacy pickups and customer drop-off    |
+| `payments`             | Payment records                           |
+| `notifications`        | Customer and staff notifications          |
+| `audit_logs`           | Important system activity history         |
+
+## **B. Supabase SQL schema**
+
+Create a Supabase project named `pharmly-production`, open **SQL Editor → New Query**, and run the following schema in your development project.
+
+```sql
+
+-- PHARMLY DATABASE V1
+create extension if not exists pgcrypto;
+
+-- 1. User profiles
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  full_name text not null,
+  phone text unique,
+  email text,
+  avatar_path text,
+  preferred_language text default 'en',
+  is_active boolean default true,
+  created_at timestamptz default now()
+);
+
+-- 2. Platform roles
+create table public.user_roles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id),
+  role text not null check (role in (
+    'platform_admin','operations_manager',
+    'delivery_manager','rider','customer'
+  )),
+  unique(user_id, role)
+);
+
+-- 3. Pharmacies
+create table public.pharmacies (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text unique not null,
+  owner_id uuid references public.profiles(id),
+  license_number text not null,
+  license_document_path text,
+  phone text not null,
+  email text,
+  address text not null,
+  city text not null,
+  latitude numeric(10,7),
+  longitude numeric(10,7),
+  status text default 'pending'
+    check(status in ('pending','under_review','approved','rejected','suspended')),
+  commission_percent numeric(5,2) default 0,
+  created_at timestamptz default now()
+);
+
+-- 4. Pharmacy staff memberships
+create table public.pharmacy_memberships (
+  id uuid primary key default gen_random_uuid(),
+  pharmacy_id uuid references public.pharmacies(id),
+  user_id uuid references public.profiles(id),
+  role text not null check(role in (
+    'pharmacy_owner','pharmacist','pharmacy_staff'
+  )),
+  is_active boolean default true,
+  unique(pharmacy_id,user_id)
+);
+
+-- 5. Medicine categories
+create table public.categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  image_path text,
+  parent_id uuid references public.categories(id),
+  is_active boolean default true
+);
+
+-- 6. Common medicine catalogue
+create table public.products (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  generic_name text,
+  brand_name text,
+  strength text,
+  dosage_form text,
+  pack_size text,
+  description text,
+  category_id uuid references public.categories(id),
+  requires_prescription boolean default false,
+  image_path text,
+  is_active boolean default true,
+  created_at timestamptz default now()
+);
+
+-- 7. Pharmacy-specific medicine listings
+create table public.pharmacy_products (
+  id uuid primary key default gen_random_uuid(),
+  pharmacy_id uuid not null references public.pharmacies(id),
+  product_id uuid not null references public.products(id),
+  sku text,
+  price numeric(12,2) not null check(price >= 0),
+  stock_quantity integer not null default 0 check(stock_quantity >= 0),
+  is_available boolean default true,
+  updated_at timestamptz default now(),
+  unique(pharmacy_id,product_id)
+);
+
+-- 8. Customer addresses
+create table public.addresses (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id),
+  label text,
+  recipient_name text not null,
+  phone text not null,
+  address_line text not null,
+  area text,
+  city text not null,
+  latitude numeric(10,7),
+  longitude numeric(10,7),
+  is_default boolean default false,
+  created_at timestamptz default now()
+);
+
+-- 9. Prescriptions
+create table public.prescriptions (
+  id uuid primary key default gen_random_uuid(),
+  customer_id uuid not null references public.profiles(id),
+  file_path text not null,
+  file_type text,
+  patient_name text,
+  doctor_name text,
+  prescription_date date,
+  notes text,
+  status text default 'submitted'
+    check(status in (
+      'submitted','under_review','approved',
+      'more_information_required','rejected'
+    )),
+  reviewed_by uuid references public.profiles(id),
+  reviewed_at timestamptz,
+  review_notes text,
+  created_at timestamptz default now()
+);
+
+-- 10. Pharmacist-verified prescription items
+create table public.prescription_items (
+  id uuid primary key default gen_random_uuid(),
+  prescription_id uuid not null references public.prescriptions(id),
+  product_id uuid references public.products(id),
+  medicine_name text not null,
+  strength text,
+  units_per_dose numeric(10,2),
+  doses_per_day numeric(10,2),
+  duration_days integer,
+  approved_quantity numeric(12,2),
+  instructions text,
+  verified_by uuid references public.profiles(id),
+  verified_at timestamptz
+);
+
+-- 11. Main customer orders
+create table public.orders (
+  id uuid primary key default gen_random_uuid(),
+  order_number text unique not null,
+  customer_id uuid not null references public.profiles(id),
+  address_id uuid not null references public.addresses(id),
+  prescription_id uuid references public.prescriptions(id),
+  status text default 'placed'
+    check(status in (
+      'placed','verification','confirmed','preparing',
+      'out_for_delivery','delivered','cancelled'
+    )),
+  subtotal numeric(12,2) not null default 0,
+  delivery_fee numeric(12,2) default 0,
+  discount numeric(12,2) default 0,
+  total numeric(12,2) not null default 0,
+  payment_method text default 'cod',
+  payment_status text default 'pending',
+  customer_notes text,
+  idempotency_key text unique,
+  created_at timestamptz default now()
+);
+
+-- 12. Individual pharmacy orders
+create table public.pharmacy_orders (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id),
+  pharmacy_id uuid not null references public.pharmacies(id),
+  status text default 'pending'
+    check(status in (
+      'pending','accepted','rejected','verification',
+      'preparing','ready_for_pickup','picked_up',
+      'delivered','cancelled'
+    )),
+  subtotal numeric(12,2) default 0,
+  commission_amount numeric(12,2) default 0,
+  pharmacy_payout numeric(12,2) default 0,
+  accepted_by uuid references public.profiles(id),
+  accepted_at timestamptz,
+  unique(order_id,pharmacy_id)
+);
+
+-- 13. Order line items
+create table public.order_items (
+  id uuid primary key default gen_random_uuid(),
+  pharmacy_order_id uuid not null references public.pharmacy_orders(id),
+  pharmacy_product_id uuid references public.pharmacy_products(id),
+  product_id uuid references public.products(id),
+  medicine_name_snapshot text not null,
+  strength_snapshot text,
+  unit_price numeric(12,2) not null,
+  quantity numeric(12,2) not null,
+  duration_days integer,
+  prescribed_units_per_dose numeric(10,2),
+  prescribed_doses_per_day numeric(10,2),
+  line_total numeric(12,2) not null,
+  created_at timestamptz default now()
+);
+
+-- 14. Central delivery job
+create table public.deliveries (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null unique references public.orders(id),
+  rider_id uuid references public.profiles(id),
+  status text default 'unassigned'
+    check(status in (
+      'unassigned','assigned','collecting',
+      'in_transit','delivered','failed','cancelled'
+    )),
+  assigned_at timestamptz,
+  picked_up_at timestamptz,
+  delivered_at timestamptz,
+  delivery_notes text,
+  proof_path text,
+  created_at timestamptz default now()
+);
+
+-- 15. Pickup and drop-off stops
+create table public.delivery_stops (
+  id uuid primary key default gen_random_uuid(),
+  delivery_id uuid not null references public.deliveries(id),
+  pharmacy_order_id uuid references public.pharmacy_orders(id),
+  stop_type text not null
+    check(stop_type in ('pharmacy_pickup','customer_dropoff')),
+  sequence_number integer not null,
+  address text not null,
+  latitude numeric(10,7),
+  longitude numeric(10,7),
+  status text default 'pending',
+  completed_at timestamptz,
+  unique(delivery_id,sequence_number)
+);
+
+-- 16. Payment transactions
+create table public.payments (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id),
+  method text not null,
+  amount numeric(12,2) not null,
+  status text default 'pending',
+  transaction_reference text,
+  paid_at timestamptz,
+  created_at timestamptz default now()
+);
+
+-- 17. Notifications
+create table public.notifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id),
+  title text not null,
+  message text not null,
+  notification_type text,
+  reference_id uuid,
+  is_read boolean default false,
+  created_at timestamptz default now()
+);
+
+-- 18. Audit logs
+create table public.audit_logs (
+  id uuid primary key default gen_random_uuid(),
+  actor_id uuid references public.profiles(id),
+  action text not null,
+  entity_type text not null,
+  entity_id uuid,
+  metadata jsonb default '{}'::jsonb,
+  created_at timestamptz default now()
+);
+
+-- Important query indexes
+create index idx_pharmacy_products_product
+  on public.pharmacy_products(product_id);
+
+create index idx_pharmacy_products_pharmacy
+  on public.pharmacy_products(pharmacy_id);
+
+create index idx_orders_customer
+  on public.orders(customer_id,created_at desc);
+
+create index idx_pharmacy_orders_pharmacy
+  on public.pharmacy_orders(pharmacy_id,status);
+
+create index idx_prescriptions_customer
+  on public.prescriptions(customer_id,created_at desc);
+
+create index idx_delivery_rider
+  on public.deliveries(rider_id,status);
+
+create index idx_notifications_user
+  on public.notifications(user_id,is_read);
+
+```
+
+**Important:** This is the initial relational schema, not a complete production security migration. It establishes the data model, but the app must not go live until RLS policies, storage policies, database grants, constraints and transactional backend functions are implemented and tested.
+
+## **C. Essential business rules**
+
+These rules are just as important as the database tables.
+
+| Situation                         | Pharmly behaviour                                                     |
+| --------------------------------- | --------------------------------------------------------------------- |
+| Pharmacy not approved             | Cannot list medicines                                                 |
+| Medicine out of stock             | Cannot checkout                                                       |
+| Prescription required             | Pharmacist verification before dispensing                             |
+| Pharmacy rejects order            | Customer notified; order handled through cancellation or reallocation |
+| Same medicine from two pharmacies | Two separate pharmacy order items                                     |
+| Customer changes address          | Must be confirmed before dispatch                                     |
+| Rider assigned                    | Delivery appears in rider app                                         |
+| Delivery completed                | Save completion timestamp and proof                                   |
+| Customer cancels                  | Apply cancellation and refund rules where relevant                    |
+
+**One critical rule:** Do not allow the app to reserve stock by simply trusting a frontend quantity. Use a server-side transaction that validates stock, calculates totals, creates the parent and child orders, and deducts inventory atomically. If any step fails, roll back the entire checkout.
+
+## **D. Additional tables for marketplace operations**
+
+Before launch, add these tables to support customer carts, delivery history and pharmacy settlements.
+
+```sql
+
+-- Persistent customer carts
+create table public.carts (
+  id uuid primary key default gen_random_uuid(),
+  customer_id uuid not null references public.profiles(id),
+  status text default 'active'
+    check(status in ('active','converted','abandoned')),
+  created_at timestamptz default now(),
+  unique(customer_id,status)
+);
+
+create table public.cart_items (
+  id uuid primary key default gen_random_uuid(),
+  cart_id uuid not null references public.carts(id),
+  pharmacy_product_id uuid not null references public.pharmacy_products(id),
+  quantity numeric(12,2) not null check(quantity > 0),
+  duration_days integer,
+  prescription_id uuid references public.prescriptions(id),
+  created_at timestamptz default now(),
+  unique(cart_id,pharmacy_product_id)
+);
+
+-- Full order status history
+create table public.order_status_history (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id),
+  pharmacy_order_id uuid references public.pharmacy_orders(id),
+  changed_by uuid references public.profiles(id),
+  old_status text,
+  new_status text not null,
+  notes text,
+  created_at timestamptz default now()
+);
+
+-- Pharmacy settlement records
+create table public.pharmacy_payouts (
+  id uuid primary key default gen_random_uuid(),
+  pharmacy_id uuid not null references public.pharmacies(id),
+  pharmacy_order_id uuid not null references public.pharmacy_orders(id),
+  gross_amount numeric(12,2) not null,
+  commission_amount numeric(12,2) not null,
+  adjustment_amount numeric(12,2) default 0,
+  net_amount numeric(12,2) not null,
+  status text default 'pending'
+    check(status in ('pending','approved','paid','held')),
+  transaction_reference text,
+  paid_at timestamptz,
+  created_at timestamptz default now(),
+  unique(pharmacy_order_id)
+);
+
+```
+
+The marketplace will earn revenue through a commission on each completed pharmacy order. Keep the commission configurable by pharmacy rather than hardcoding one percentage throughout the app.
+
+# **4. User roles and permissions**
+
+Pharmly needs seven roles. One user can have different permissions depending on their assigned role.
+
+**1. Platform Admin**
+
+Full platform control
+
+Approves pharmacies, controls commissions, manages users, payments, disputes and platform settings.
+
+**2. Operations Manager**
+
+Manages orders, customer complaints, cancellations and daily marketplace operations.
+
+**3. Pharmacy Owner**
+
+Manages their own pharmacy, staff, products, prices, stock and pharmacy orders.
+
+**4. Pharmacist**
+
+Reviews prescriptions, verifies prescribed medicine and quantities, and records professional decisions.
+
+**5. Delivery Manager**
+
+Assigns riders, manages pickup routes, monitors deliveries and handles failed deliveries.
+
+**6. Delivery Rider**
+
+Sees assigned jobs, pharmacy pickup addresses, customer addresses and delivery instructions.
+
+**7. Customer**
+
+Searches medicines, uploads prescriptions, orders products, pays and tracks deliveries.
+
+### **Permission matrix**
+
+| Feature                | Admin | Pharmacy   | Rider    | Customer |
+| ---------------------- | ----- | ---------- | -------- | -------- |
+| Approve pharmacies     | ✓     | —          | —        | —        |
+| Manage all pharmacies  | ✓     | —          | —        | —        |
+| Manage own inventory   | ✓     | ✓          | —        | —        |
+| Verify prescriptions   | ✓\*   | ✓\*        | —        | —        |
+| View customer orders   | ✓     | Own orders | Assigned | Own      |
+| Assign delivery        | ✓     | —          | —        | —        |
+| Update delivery status | ✓     | —          | ✓        | —        |
+| Place orders           | —     | —          | —        | ✓        |
+| Manage commissions     | ✓     | —          | —        | —        |
+
+*Only an appropriately authorized, qualified pharmacist can perform prescription verification. An ordinary administrator must not override clinical approval.*
+
+**Security rule:** A pharmacy owner must never see another pharmacy's private stock, customer prescription files, financial details or orders. The same applies to riders and other customers.
+
+## **5. Screen-by-screen implementation instructions**
+
+We will create four experiences inside the same Pharmly project, with navigation determined by the signed-in user's role.
+
+### **A. Customer mobile app**
+
+Customer interface
+
+[Acnoo Pharmacy - SaaS Pharmacy Management Software & Flutter App with Admin Panel by Acnoo](https://images.openai.com/static-rsc-4/M9tvWozSQBDlaGCQXNJmycjoq7iUK-oSZHeLkJmkUZr3qOvrli9_BnCjd9-YeIFFgKs2Yu5SRVxd-KaiD3HYVvUFNJ1HuVotOHOUl2OxdqxQSP-CuEVunJulhPMXXqdenQ7BzwsFsTi2Rd8t8T6e_WEpbYBmv-PGiEVmh2eV_fI?purpose=inline)
+
+**01. Splash screen**
+
+Pharmly logo, green gradient, loading and session check.
+
+[Case Study: Well Pharmacy | Rob Swift](https://images.openai.com/static-rsc-4/TwwJN70VHRcLdKPw3cd3P2uJvSDFlr8AHsI9gnRPs_soMA3zYdnojZszOJj2vzx7IMnfZRjdKUj2VvgVdGZzd5qkMBBrWKaYj0nklI8EuA7GC9ayMWFqP-1X9Qau7hF0oOa_xnZtQQklfKoav0NEEjTsKH-Sa6iZizoB87wqN0c?purpose=inline)
+
+**02. Welcome and authentication**
+
+Get Started, Login, Sign Up, OTP verification and language selection.
+
+[Pharmacy App Design :: Behance](https://images.openai.com/static-rsc-4/SNfeBa29HyHJ3A0StscXK8TajA5SVVAtXNTWTfc95z4pZLOJyaAnbYHG8Kd8jBdjKc9IDXBkW1MQuBFsOHG7Zb0-x7dR0XuV8ZeHrhHJp2wuX7UdSmwH0FG5MKmHbxMuMRuJfzdOtiBFvRQycUohqW9z-1hYfjcxDbXv6WfEn9k?purpose=inline)
+
+**03. Home**
+
+Search bar, banners, categories, nearby pharmacies, popular medicines and upload prescription.
+
+[Pharmacy Mobile App by UI/UX Abdur Rob on Dribbble](https://images.openai.com/static-rsc-4/KWErqdY9ktratMwJaP7aRywbKrL-TdA1asQUZmTAGRI4sABfHhw9QWzGMSyEXUUjDHDBo3spdMVYiFSXilK7o_PcUHj0jMwZxjFL0V41OfQuIUYIbCfaLZFCEBQkOm8lmA3tEHvqD7jSQOOALn0WShsXO3HpxAkKNC4_oaCHpU8?purpose=inline)
+
+**04. Medicine catalogue**
+
+Search by medicine name, generic name, brand, strength and category. Show price and pharmacy availability.
+
+[Browse thousands of Medical Prescription UI Design images for design inspiration | Dribbble](https://images.openai.com/static-rsc-4/T0JXueJtB348skeXa0MEwz0F4USM_PJd5OMrRFjEPSPX-_5xSABI1_tK-ehS9dkXaQiBDicsfEWB-e1tVnFxFUxu1NKI8V2_W-cqMqfqt4gZJO86KKg1dTGoJZnz60iVa4kI37DX27gzJLT0lXeI3b5NG4BVM4B_--EIiLyLJY8?purpose=inline)
+
+**05. Prescription upload**
+
+Camera, gallery, PDF, preview, patient details, notes and submission status.
+
+[Mobile app Design | Cancer care by Kateryna on Dribbble](https://images.openai.com/static-rsc-4/1rJOeP91xDYC6ykFpSB1gaVrLwGKrFI8wKTVC5nkH-djp7kotBE5yYupSlEV5o1G0Dpjh3KER3ZnCSgH3WlB3H-XhsgCi8h2ASKcFjGVPNoQ2YKzr7yegWlg53GCBfrT-mJh9TZAP35qef1CVq-fZqtCtMVhCuScI09eY_rrpnI?purpose=inline)
+
+**06. Medicine duration**
+
+Show prescribed duration and verified dosage. Custom duration is subject to pharmacist review.
+
+[Grocery App Ui Design | Grocery Delivery App Design :: Behance](https://images.openai.com/static-rsc-4/D0eoFiGBBSNpu-HgnsF5RI1rdMlKxX_ZsMi2q2ptH3JZRoDsUcBnazgisv85tDJhwJ0FLMqlNMpv2j-K-ReFNJ98kyKMH_hSn4OO7gJw7cR3JIQMlVdt2x3J1q3phezZsZRhY8qOgUu4EC-1soTfiPoS86yE7LJklMumqc4m8iM?purpose=inline)
+
+**07. Cart and checkout**
+
+Group products by pharmacy, calculate totals, delivery fee, address and COD selection.
+
+[Pharmacy and prescription management made easy | NimbleRx](https://images.openai.com/static-rsc-4/5c09oakgk3xq0OY2bKAXOzAIhuWh5cAexLBEk2DUOm0KVVrQ6toqU-PygFZ10nFavJsGrBnxcezYq3H5YNSa6EljAmQFxJKOCXKbSPvuh_ZWM16zRxcCG9UCDkW5M21iNWLLeiFdzAyf10WMRccWstGWImBRxUmShFnPjzan52A?purpose=inline)
+
+**08. Order tracking**
+
+Pharmacy acceptance, pickup, dispatch, delivery progress and contact support.
+
+[Clothing App by Mohammed on Dribbble](https://images.openai.com/static-rsc-4/JO6qu7d_j6RVZw3iw8J3vB2zEPLuTDSgVOfO1j34tUkTgiMtcs2_gkxdBj6P85ZTyDcuE3QuoBUgBg5ZAV2pz4872RHjA5yJXsRdJE3nXiBPaJXnFT5QghmRXvjFDOFNRx-bxJIkPkvDmMBD7O_aP7Uul9v-AIVqCVMtvwF3jgw?purpose=inline)
+
+**09. Profile**
+
+Addresses, orders, favourites, prescriptions, language and support.
+
+### **B. Pharmacy owner and staff web portal**
+
+Pharmacy interface
+
+Create these pages:
+
+1. Pharmacy registration and license upload.
+2. Pharmacy verification status.
+3. Pharmacy dashboard.
+4. Medicine inventory.
+5. Add and edit medicines.
+6. Stock and price management.
+7. New order requests.
+8. Order details and acceptance.
+9. Prescription review queue.
+10. Pharmacist verification screen.
+11. Ready-for-pickup orders.
+12. Sales and commission reports.
+13. Pharmacy staff management.
+14. Pharmacy profile and opening hours.
+
+A pharmacy can only access its own records through its membership.
+
+### **C. Pharmly central admin website**
+
+Platform control centre
+
+[Pharmacy Management Admin Dashboard UI Design by Samsun Nahar | Product Designer on Dribbble](https://images.openai.com/static-rsc-4/H2LudV2Km9-e_vUpvqtCGxsgXLcwML1L9FYdzFvH8Egnaz7SdyPvk23duU_5L1TEkjFI-J9w6YV6HReZujxSeDVDmPR0me1tc9SVH1HgJAbIG4p23zB343K_JpyCh_Hpw_YIOyeeyh4i5cqwFiSE0F8JXQ4VfO_EFLg-p1YZcDA?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/25329445-Pharmacy-Management-Admin-Dashboard-UI-Design?utm_source=chatgpt.com)
+
+Create these pages:
+
+| Page          | Main functionality                   |
+| ------------- | ------------------------------------ |
+| Dashboard     | Orders, sales, pharmacies, customers |
+| Pharmacies    | Onboarding, licenses, approval       |
+| Customers     | Profiles and support                 |
+| Orders        | All marketplace orders               |
+| Prescriptions | Verification queue and audit         |
+| Inventory     | Medicine catalogue and availability  |
+| Delivery      | Rider allocation and monitoring      |
+| Finance       | COD reconciliation, commissions      |
+| Settlements   | Pharmacy payment records             |
+| Reports       | Sales and operational reports        |
+| Settings      | Delivery charges, zones, commission  |
+| Staff         | Roles and permissions                |
+
+### **D. Delivery rider mobile interface**
+
+Rider interface
+
+[SwiftDrop — The Ultimate Delivery Partner Suite UI Design by Naasmind on Dribbble](https://images.openai.com/static-rsc-4/1CJ9LCx_tW4bwa0n7WxicAwryJ4Z9VsINjtjmFhfAkAmZnyyin6z1rWDYqp_klGDLtB97juxYmgJsR5sTBPK-1aG8VY6wxzZx-lkHGQN8ef7fxVHER4guQQYQxZXhLk2fsIZmhokdjq2lRde9Yl2SCR6umnPW9Hd3Kfy_vtmiYc?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/26971291-SwiftDrop-The-Ultimate-Delivery-Partner-Suite-UI-Design?utm_source=chatgpt.com)
+
+Rider screens:
+
+1. Rider login.
+2. Online / offline availability.
+3. Assigned delivery jobs.
+4. Pickup stop list.
+5. Pharmacy contact and address.
+6. Mark medicine collected.
+7. Customer delivery address.
+8. Open navigation.
+9. Mark delivered.
+10. COD collection confirmation.
+11. Delivery proof / OTP confirmation.
+12. Completed delivery history.
+
+A rider should see only the minimum information needed to complete their assigned deliveries. Do not display prescription images or clinical notes in the rider app.
+
+# **6. Security and database access rules**
+
+This is a non-negotiable part of a pharmacy marketplace.
+
+Supabase recommends Row Level Security for all exposed database tables and separate access policies for Storage files.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://supabase.com\&sz=32)
+
+Supabase Docs+1
+
+
+
+## **Required security implementation**
+
+| Data                      | Who can access it?                             |
+| ------------------------- | ---------------------------------------------- |
+| Public medicine catalogue | Everyone                                       |
+| Pharmacy stock            | Public availability; private management        |
+| Customer profile          | Customer and authorized support                |
+| Prescription              | Customer and authorized pharmacist             |
+| Pharmacy orders           | Relevant pharmacy and platform operations      |
+| Delivery address          | Customer and assigned delivery staff           |
+| Financial settlements     | Relevant pharmacy finance and platform finance |
+| Audit logs                | Authorized platform administrators             |
+
+### **Storage buckets**
+
+Create these three private storage buckets:
+
+- `prescriptions`
+- `pharmacy-documents`
+- `delivery-proofs`
+
+Use signed, short-lived access URLs. Storage access must have its own policies; a secure database table does not automatically secure uploaded files.
+
+### **Essential backend functions**
+
+Build the following Supabase Edge Functions:
+
+1. `create-marketplace-order` – validates cart and stock, creates parent order and pharmacy suborders.
+2. `verify-prescription` – records authorized pharmacist decisions.
+3. `reserve-inventory` – atomic stock reservation.
+4. `release-inventory` – releases reservations after rejection or cancellation.
+5. `assign-delivery` – assigns a rider and generates pickup/drop-off stops.
+6. `complete-delivery` – confirms proof of delivery and COD collection.
+7. `calculate-settlement` – calculates pharmacy commission and payout.
+8. `send-notification` – sends appropriate customer and staff notifications.
+
+Never put a Supabase service-role key or other secret in FlutterFlow frontend configuration. Keep privileged operations server-side.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://supabase.com\&sz=32)
+
+Works With Supabase+1
+
+
+
+# **7. Exact FlutterFlow implementation sequence**
+
+Don't ask the AI to build everything in one attempt. Large projects are more reliable when implemented in controlled stages.
+
+| Stage | What to build                | Completion test                          |
+| ----- | ---------------------------- | ---------------------------------------- |
+| 1     | Design system and navigation | All screens open                         |
+| 2     | Supabase and authentication  | Users can register/login                 |
+| 3     | Pharmacy onboarding          | Admin can approve pharmacy               |
+| 4     | Product catalogue            | Multiple pharmacies show listings        |
+| 5     | Prescription management      | Private uploads and review               |
+| 6     | Cart and checkout            | One order can split into pharmacy orders |
+| 7     | Pharmacy portal              | Pharmacy can manage its orders           |
+| 8     | Delivery app                 | Rider can complete assigned jobs         |
+| 9     | Admin dashboard              | Admin can control marketplace            |
+| 10    | Security and testing         | Permissions and transactions pass        |
+
+## **Copy-and-paste AI implementation prompts**
+
+Use these individually in your FlutterFlow AI builder.
+
+# PHARMLY – DEVELOPMENT PROMPT 1: PROJECT FOUNDATION
+
+Build the Pharmly multi-pharmacy marketplace using FlutterFlow and Supabase.
+
+Create:
+
+- Android application.
+- iOS application.
+- Responsive website.
+- Green and white design system.
+- Global typography and button styles.
+- Responsive navigation.
+- Customer, pharmacy, admin and rider interfaces.
+
+Use the Pharmly reference screenshots as the visual inspiration.
+
+Create the complete page structure and navigation before implementing business logic.
+
+Use Supabase as the shared backend.
+
+Do not create fake or static functionality and do not change the approved project architecture without explaining why.
+
+# PHARMLY – DEVELOPMENT PROMPT 2: MULTI-PHARMACY DATABASE
+
+Connect the application to my Supabase project named pharmly-production.
+
+Implement the approved Pharmly relational database schema.
+
+Required entities:\
+profiles, user_roles, pharmacies, pharmacy_memberships, categories, products, pharmacy_products, addresses, prescriptions, prescription_items, carts, cart_items, orders, pharmacy_orders, order_items, deliveries, delivery_stops, payments, pharmacy_payouts, order_status_history, notifications and audit_logs.
+
+Important relationships:
+
+- One product can be listed by multiple pharmacies.
+- Every pharmacy controls its own stock and selling price.
+- One customer order can contain products from multiple pharmacies.
+- Every main order can have multiple pharmacy orders.
+- One delivery can have multiple pharmacy pickup stops and one customer drop-off.
+
+Create appropriate foreign keys, indexes, constraints and timestamps.
+
+Enable Row Level Security on every exposed table. Create and test role-based policies before enabling real customer operations.
+
+Refresh the FlutterFlow database schema after migrations.
+
+Do not place service-role credentials in frontend code.
+
+# PHARMLY – DEVELOPMENT PROMPT 3: ROLE-BASED APPLICATION
+
+Implement seven roles:
+
+1. Platform Admin
+2. Operations Manager
+3. Pharmacy Owner
+4. Pharmacist
+5. Delivery Manager
+6. Delivery Rider
+7. Customer
+
+Create role-specific navigation and dashboards.
+
+A pharmacy owner must only access their own pharmacy.
+
+A pharmacist must only access prescriptions assigned to their authorized pharmacy workflow.
+
+A rider must only access assigned deliveries.
+
+Customers must only access their own private records.
+
+Platform administrators can manage the marketplace according to their permissions.
+
+Roles must be assigned and modified using secure server-side authorization, never by trusting a frontend dropdown.
+
+Create an access-denied screen for unauthorized actions.
+
+# PHARMLY – DEVELOPMENT PROMPT 4: MARKETPLACE AND ORDER ENGINE
+
+Build a real multi-vendor medicine marketplace.
+
+Customers must be able to:
+
+- Search medicines.
+- Compare available pharmacies and prices.
+- Select a pharmacy listing.
+- Add products from different pharmacies to one cart.
+- Upload prescriptions where required.
+- Select a delivery address.
+- Checkout with Cash on Delivery.
+
+At checkout:
+
+- Validate pharmacy approval.
+- Validate medicine availability.
+- Validate stock.
+- Validate prescription requirements.
+- Calculate item prices and delivery charges.
+- Create one main customer order.
+- Split it into individual pharmacy orders.
+- Record inventory reservations.
+- Prevent duplicate checkout.
+
+Use secure server-side database transactions.
+
+If any step fails, roll back all order and inventory changes.
+
+Do not allow automatic prescription approval.
+
+Provide clear cancellation and rejected-order handling.
+
+# PHARMLY – DEVELOPMENT PROMPT 5: PRESCRIPTION AND PHARMACIST SYSTEM
+
+Create a secure prescription management system.
+
+Allow customers to upload camera images, gallery images and PDF documents.
+
+Allow multiple files per prescription submission.
+
+Provide:
+
+- Prescription preview.
+- Patient information.
+- Additional instructions.
+- Submission tracking.
+- Pharmacist review.
+- Approval and rejection.
+- Request for additional information.
+- Verified medicine line items.
+- Dosage, frequency, duration and quantity verification.
+
+Only authorized qualified pharmacists can approve prescription orders.
+
+Never generate or change a patient's dosage independently.
+
+Never expose prescription files through public URLs.
+
+Keep a complete audit history of every review and decision.
+
+# PHARMLY – DEVELOPMENT PROMPT 6: CENTRAL DELIVERY MANAGEMENT
+
+Build a central delivery management system.
+
+All pharmacy orders must be coordinated through Pharmly delivery operations.
+
+Create:
+
+- Delivery manager dashboard.
+- Rider accounts.
+- Rider availability.
+- Delivery assignment.
+- Multiple pharmacy pickup stops.
+- Customer drop-off stop.
+- Pickup confirmation.
+- Customer delivery confirmation.
+- Delivery OTP.
+- COD collection confirmation.
+- Delivery proof.
+- Failed delivery handling.
+
+Riders must see only assigned jobs.
+
+Show delivery status to the customer in real time where supported.
+
+Create delivery history and operational reports.
+
+Do not allow a rider to mark an order delivered without the required delivery confirmation.
+
+# PHARMLY – DEVELOPMENT PROMPT 7: ADMIN, FINANCE AND LAUNCH
+
+Build the central Pharmly admin dashboard.
+
+Features:
+
+- Pharmacy approval and suspension.
+- License document review.
+- Customer management.
+- Medicine catalogue management.
+- Order monitoring.
+- Prescription audit.
+- Rider management.
+- Delivery zone settings.
+- Delivery fee configuration.
+- Commission configuration.
+- Pharmacy settlement calculations.
+- COD reconciliation.
+- Reports and analytics.
+- Staff permissions.
+
+Generate pharmacy payout statements based on completed eligible orders.
+
+Create a testing environment and test:
+
+- All user roles.
+- Multi-pharmacy checkout.
+- Inventory accuracy.
+- Prescription security.
+- Payment records.
+- Delivery assignment.
+- Cancellation and failed delivery.
+- Responsive website.
+- Android and iOS builds.
+
+Do not publish the production application until security, regulatory, functional and operational tests pass.
+
+# **8. Gujranwala launch strategy**
+
+I recommend a controlled local launch instead of immediately opening the marketplace nationwide.
+
+[Image result for Gujranwala | Map, Map screenshot, Save](https://images.openai.com/static-rsc-4/uDxxleOZltjmC6XbtjxgjVW56_Bx2jMFVL7bACyntKKzUBk6EXYsynX-Ti2Q0UHD5CF1NuAoU_l4SUYjBHBPqBl0-2dINkLU8-QKhLS4i81Hc7i5_kwWP2mjfrOkD-zAl4MORE925b8NwuXQ7fL5-N4rS4ci3pxGutuCByylKOI?purpose=inline)
+
+[pinterest.com](https://www.pinterest.com/pin/713046553476300220/?utm_source=chatgpt.com)
+
+canvas
+
+5.0
+
+Use two fingers to move the map
+
+Use ctrl + scroll to zoom the map
+
+Gujranwala, Punjab, Pakistan5.0•Auto repair shop
+
+### **Launch targets**
+
+| Target                     | Initial goal              |
+| -------------------------- | ------------------------- |
+| Licensed pharmacy partners | 3–5                       |
+| Delivery riders            | 2–3                       |
+| Initial delivery zones     | 2–3                       |
+| Medicine catalogue         | 200–500 verified listings |
+| Payment method             | COD                       |
+| Launch platform            | Website + Android beta    |
+| iOS                        | TestFlight beta           |
+
+These are proposed operating targets, not existing business commitments.
+
+### **Suggested business revenue model**
+
+For example, if a pharmacy order is PKR 1,000 and your commission is 10%:
+
+ILLUSTRATIVE COMMISSION CALCULATION
+
+# **PKR 100**
+
+Marketplace commission at 10% of PKR 1,000
+
+Pharmacy order value
+
+**PKR 1,000**
+
+Pharmly commission
+
+**PKR 100**
+
+Pharmacy amount before other adjustments
+
+**PKR 900**
+
+Delivery charges should be calculated separately. The commission rate is just an example; agree on actual commercial terms with each pharmacy.
+
+## **9. Pakistan pharmacy compliance – launch gate**
+
+This is particularly important because Pharmly will operate in Gujranwala.
+
+Punjab Health Department operates the [Centralized Drug Sale Licensing Portal](https://pshealthpunjab.gov.pk/Unit/CDSL?utm_source=chatgpt.com), which handles drug-sale licence applications and qualified-person verification.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pshealthpunjab.gov.pk\&sz=32)
+
+PS Health Punjab+1
+
+
+
+There is also a significant regulatory development: Punjab published draft Punjab Drugs and Therapeutic Goods Rules 2026 in November. The draft includes provisions relating to online sales and service providers, but I could not verify a final notified version as of 23 December 2026. Do not treat the draft as enacted law.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pshealthpunjab.gov.pk\&sz=32)
+
+PS Health Punjab+1
+
+
+
+Before accepting real medicine orders:
+
+- Verify each pharmacy's valid Drug Sale Licence.
+- Check whether its licence permits the intended online sales.
+- Verify the qualified person and pharmacist credentials.
+- Obtain written clarification from Punjab's licensing authority about Pharmly's marketplace and central delivery business model.
+- Confirm whether Pharmly itself needs a separate service-provider licence or other authorization.
+- Establish medicine storage, transportation, traceability, expiry and recall procedures.
+- Restrict controlled and prescription-required categories according to applicable law.
+
+The proposed rules also discuss electronic records and online-sale reporting, so design Pharmly to maintain detailed, exportable sales and inventory records from the beginning.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pshealthpunjab.gov.pk\&sz=32)
+
+PS Health Punjab+1
+
+
+
+## **10. Additional production database requirements**
+
+I recommend adding medicine batch tracking before the real launch.
+
+```sql
+
+-- Pharmacy licence and online-sale information
+alter table public.pharmacies
+  add column license_expiry date,
+  add column online_sale_authorized boolean default false,
+  add column qualified_person_name text,
+  add column qualified_person_registration text,
+  add column qualified_person_verified boolean default false,
+  add column website_url text;
+
+-- Medicine batch and expiry tracking
+create table public.inventory_batches (
+  id uuid primary key default gen_random_uuid(),
+  pharmacy_product_id uuid not null
+    references public.pharmacy_products(id),
+  batch_number text not null,
+  expiry_date date not null,
+  quantity integer not null default 0,
+  purchase_price numeric(12,2),
+  created_at timestamptz default now(),
+  unique(pharmacy_product_id,batch_number)
+);
+
+create index idx_inventory_batch_expiry
+  on public.inventory_batches(pharmacy_product_id,expiry_date);
+
+```
+
+Use FEFO (First Expiry, First Out) when selecting eligible inventory batches. Do not sell expired or recalled stock.
+
+Also add a product recall workflow, substitution consent records, and stock reservation expiry handling before production.
+
+# **11. Launch plan – 8-week target**
+
+Illustrative project schedule, assuming the required accounts, content and business approvals are available.
+
+**Week 1**
+
+**Foundation**
+
+FlutterFlow, Supabase, branding, database and user roles.
+
+Build
+
+**Week 2**
+
+**Customer app**
+
+Login, home, search, catalogue and profile.
+
+Build
+
+**Week 3**
+
+**Pharmacy portal**
+
+Registration, verification, listings and inventory.
+
+Build
+
+**Week 4**
+
+**Prescription system**
+
+Upload, pharmacist review, verification and duration.
+
+Build
+
+**Week 5**
+
+**Marketplace checkout**
+
+Multi-pharmacy cart, split orders, pricing and COD.
+
+Build
+
+**Week 6**
+
+**Delivery and admin**
+
+Rider app, dispatch, tracking, settlements and reports.
+
+Build
+
+**Week 7**
+
+**Security and testing**
+
+RLS, storage, payment reconciliation and full workflow testing.
+
+Build
+
+**Week 8**
+
+**Pilot launch**
+
+Start with approved pharmacies and a limited delivery zone.
+
+Pilot
+
+## **12. Final launch checklist**
+
+**Pharmly launch progress**
+
+# **0/16**
+
+FlutterFlow project created
+
+Supabase project connected
+
+Database schema and migrations tested
+
+All seven roles configured
+
+Pharmacy licences verified
+
+Online-sale permissions checked
+
+Prescription storage secured
+
+Pharmacist verification tested
+
+Multi-pharmacy checkout tested
+
+Inventory and expiry tracking tested
+
+Delivery riders and routes tested
+
+COD reconciliation tested
+
+Website published
+
+Android release tested
+
+iOS TestFlight tested
+
+Regulatory approval and operational readiness confirmed
+
+&#x20;Copy checklist
+
+## **13. App publishing accounts**
+
+When Pharmly is ready for release, you will need:
+
+| Platform | Account requirement     |
+| -------- | ----------------------- |
+| Website  | Domain and hosting      |
+| Android  | Google Play Console     |
+| iPhone   | Apple Developer Program |
+
+Official registration costs:
+
+- Google Play: **$25 one-time**.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+  Play Console Help
+
+- Apple Developer: **$99 per year**.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://developer.apple.com\&sz=32)
+
+  Apple Developer
+
+
+
+Useful links:
+
+- [Google Play Console](https://play.google.com/console/?utm_source=chatgpt.com)
+- [Apple Developer enrollment](https://developer.apple.com/programs/enroll/?utm_source=chatgpt.com)
+
+## **My final recommendation**
+
+Build Pharmly in this order:
+
+1. Customer app.
+2. Multiple pharmacy management.
+3. Prescription verification.
+4. Multi-pharmacy checkout.
+5. Central delivery management.
+6. Admin dashboard.
+
+Do not spend money on app-store publishing until the entire order-to-delivery process works correctly.
+
+**Your first development milestone**
+
+Create the FlutterFlow project, connect Supabase and build the customer home screen plus pharmacy catalogue first.
+
+Start building Pharmly&#x20;
+
+**One final clarification:** This is your complete technical blueprint and implementation plan. The app has not yet been created or deployed; the next step is to execute these instructions inside FlutterFlow and verify each stage.

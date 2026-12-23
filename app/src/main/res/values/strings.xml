@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Pharmly</string>
+    <string name="tagline">Multi-pharmacy medicine marketplace</string>
+    <string name="pilot_zone_label">Gujranwala Pilot Zone</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="cod_label">Cash on Delivery (COD)</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_catalogue">Medicines</string>
+    <string name="nav_rx">Rx Upload</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Profile</string>
+    <string name="upload_rx_title">Upload Prescription</string>
+    <string name="upload_rx_subtitle">Qualified pharmacist review required before dispensing Rx medicines.</string>
+    <string name="place_cod_order">Place COD Order</string>
+    <string name="empty_cart_title">Your cart is empty</string>
+    <string name="empty_cart_subtitle">Compare prices across licensed pharmacies and add medicines to a single checkout.</string>
+    <string name="empty_orders_title">No orders yet</string>
+    <string name="empty_orders_subtitle">Your multi-pharmacy orders and central delivery tracking will appear here.</string>
+    <string name="access_restricted_title">Authorized Access Required</string>
+    <string name="access_restricted_body">This workspace is restricted to verified Pharmly administrators or assigned staff accounts.</string>
+</resources>
